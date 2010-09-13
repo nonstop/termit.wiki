@@ -16,19 +16,7 @@ h2. Screenshots
 h2.  Downloads
 
     * "termit-2.3.0 source code (~33K)":http://termit.googlecode.com/files/termit-2.3.0.tar.bz2
-    * "termit-1.3.5 source code (~33K)":http://termit.googlecode.com/files/termit-1.3.4.tar.bz2
+    * "termit-1.3.5 source code (~33K)":http://termit.googlecode.com/files/termit-1.3.5.tar.bz2
     * "other downloads":http://code.google.com/p/termit/downloads/list
 
 Configuration can be changed via $HOME/.config/termit/init.lua file. 
-
-
-h2. Links
-
-        * "VTE library":ftp://ftp.gnome.org/pub/GNOME/sources/vte/
-        * "Lua language":http://www.lua.org/
-        * "xterm":http://invisible-island.net/xterm/
-        * "ROXTerm":http://roxterm.sourceforge.net/
-        * "Xfce-Terminal":http://www.os-cillation.com/index.php?id=42&L=5
-        * "sakura":http://pleyades.net/david/sakura.php
-        * "Gnome terminal":ftp://ftp.gnome.org/pub/GNOME/sources/gnome-terminal/
-        * "Konsole":http://konsole.kde.org/
