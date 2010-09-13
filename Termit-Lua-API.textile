@@ -1,5 +1,3 @@
-h1. Termit Lua API
-
 h4. Functions
 
 *setOptions(_opts_)* - Changes default options.
