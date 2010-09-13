@@ -9,8 +9,8 @@ h2. Features:
     * xterm-like dynamic window title 
 
 Configuration can be changed via $HOME/.config/termit/init.lua file. 
-[[Description]]
-[[Configuring via Lua]]
+[[Why another terminal emulator?]]
+[[termit Lua API]]
 
 
 h1. Termit 2 description and features
