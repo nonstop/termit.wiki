@@ -15,9 +15,9 @@ h2. Screenshots
 
 h2.  Downloads
 
-Latest stable version 2.3.0:
-    * "source code (~33K)":http://termit.googlecode.com/files/termit-2.3.0.tar.bz2
-"other downloads":http://code.google.com/p/termit/downloads/list
+    * "termit-2.3.0 source code (~33K)":http://termit.googlecode.com/files/termit-2.3.0.tar.bz2
+    * "termit-1.3.5 source code (~33K)":http://termit.googlecode.com/files/termit-1.3.4.tar.bz2
+    * "other downloads":http://code.google.com/p/termit/downloads/list
 
 Configuration can be changed via $HOME/.config/termit/init.lua file. 
 
