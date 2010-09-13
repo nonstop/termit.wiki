@@ -1,32 +1,5 @@
 Simple terminal emulator based on vte library, extensible via Lua. 
 
-h2. Features: 
-    * multiple tabs
-    * switching encodings
-    * sessions
-    * configurable keybindings
-    * embedded Lua
-    * xterm-like dynamic window title 
-
-Configuration can be changed via $HOME/.config/termit/init.lua file. 
-[[Why another terminal emulator?]]
-[[termit Lua API]]
-
-
-h1. Termit 2 description and features
-
-h2. Introduction
-
-    Some time ago I was in need of small terminal emulator with tabs and encodings switching. At that time there were "Gnome terminal" and Konsole, which were feature rich and xterm and clones, sakura and Terminal (from Xfce desktop) wich lacked either tabs or encodings switching. I don't use Gnome or KDE or Xfce desktop so "Gnome terminal", Konsole and Terminal were not good for me. For some time I used sakura with my own patch  which added support for switching encodings but later I decided to make my own project. 
-
-    Termit2 - the next step of the TermIt terminal emulator. The major change is embedded Lua interpreter. All configuration is done via Lua-scripts.
-
-    Why embedding interpreter? As far as termit development and usage I lacked flexibility of ini-configuration files.
-
-    Why Lua? I've tried Scheme (guile) and Lua both and embedding Lua was more simple for me to implement. Though I can't say that there will be no TermIt 3 with embedded Scheme (or something better).
-
-    What about TermIt? It is left only for bugfixes if any [TermItLegacy].
-
 h2. Features
 
   * multiple tabs
@@ -45,6 +18,9 @@ h2.  Downloads
 Latest stable version 2.3.0:
     * "source code (~33K)":http://termit.googlecode.com/files/termit-2.3.0.tar.bz2
 "other downloads":http://code.google.com/p/termit/downloads/list
+
+Configuration can be changed via $HOME/.config/termit/init.lua file. 
+
 
 h2. Links
 
