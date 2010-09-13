@@ -1,0 +1,3 @@
+The main difference is Lua scripting in termit-2.
+Termit-1 depends only on GTK/VTE libraries, termit-2 also adds Lua-interpreter dependency.
+At current termit-1 branch is left only for support, no new features there.
