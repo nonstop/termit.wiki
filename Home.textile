@@ -1,3 +1,18 @@
+Simple terminal emulator based on vte library, extensible via Lua. 
+
+h2. Features: 
+    * multiple tabs
+    * switching encodings
+    * sessions
+    * configurable keybindings
+    * embedded Lua
+    * xterm-like dynamic window title 
+
+Configuration can be changed via $HOME/.config/termit/init.lua file. 
+[[Description]]
+[[Configuring via Lua]]
+
+
 h1. Termit 2 description and features
 
 h2. Introduction
