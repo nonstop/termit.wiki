@@ -15,7 +15,7 @@ h2. Screenshots
 
 h2.  Downloads
 
-    * "termit-2.5.0 source code (~36K)":http://cloud.github.com/downloads/nonstop/termit/termit-2.5.0.tar.bz2
+    * "termit-2.6.0 source code (~36K)":http://cloud.github.com/downloads/nonstop/termit/termit-2.6.0.tar.bz2
     * "termit-1.3.5 source code (~35K)":http://cloud.github.com/downloads/nonstop/termit/termit-1.3.5.tar.bz2
     * "other downloads":http://github.com/nonstop/termit/downloads
 
