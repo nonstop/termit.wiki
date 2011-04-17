@@ -172,7 +172,7 @@ pre. Example: enable Gnome-like tab switching
 * hideMenubar
 * scrollbackLines
 * geometry - cols x rows to start with
-* colormap - array with 8 or 16 or 24 colors.
+* colormap - array with 8 or 16 or 24 colors. (If both colormap and backgroundColor/foregroundColor have been setup, termit will ignore backgroundColor/foregroundColor.)
 * matches - table with items of TermitMatch type
 * tabs - table with items of TermitTabInfo type
 
