@@ -37,6 +37,23 @@ _luaFunction_ - callback function
 *currentTabIndex()* - Returns current tab index.
 
 
+*findDlg()* - Opens find entry. (Enabled when build with vte version >= 0.26)
+
+
+*findNext()* - Searches the next string matching search regex. (Enabled when build with vte version >= 0.26)
+
+
+*findPrev()* - Searches the previous string matching search regex. (Enabled when build with vte version >= 0.26)
+
+
+*forEachRow(_func_)* - For each terminal row in entire scrollback buffer executes function passing row as argument.
+_func_ - function to be called.
+
+
+*forEachVisibleRow(_func_)* - For each visible terminal row executes function passing row as argument.
+_func_ - function to be called.
+
+
 *loadSessionDlg()* - Displays "Load session" dialog.
 
 
@@ -126,14 +143,24 @@ _command_ - string with command and arguments.
 
 h4. Types
 
+*TermitEraseBinding* - one of those string values:
+
+* Auto - VTE_ERASE_AUTO
+* AsciiBksp - VTE_ERASE_ASCII_BACKSPACE
+* AsciiDel - VTE_ERASE_ASCII_DELETE
+* EraseDel - VTE_ERASE_DELETE_SEQUENCE
+* EraseTty - VTE_ERASE_TTY
+
+For detailed description look into Vte docs.
+
 *TermitKeybindings* - table with predefined keybindings.
 
-* prevTab - 'Alt-Left'
-* nextTab - 'Alt-Right'
-* openTab - 'Ctrl-t'
 * closeTab - 'Ctrl-w'
 * copy - 'Ctrl-Insert'
+* nextTab - 'Alt-Right'
+* openTab - 'Ctrl-t'
 * paste - 'Shift-Insert'
+* prevTab - 'Alt-Left'
 
 pre. Example: enable Gnome-like tab switching
     keys = {}
@@ -144,48 +171,50 @@ pre. Example: enable Gnome-like tab switching
 
 *TermitMenuItem* - table for menuitems.
 
-* name - name for menuitem
-* action - lua-function to execute when item activated
 * accel - accelerator for menuitem. String with keybinding
+* action - lua-function to execute when item activated
+* name - name for menuitem
 
 
 *TermitOptions* - table with termit options.
 
-* tabName - default tab name
-* encoding - default encoding
-* wordChars - word characters (double click selects word)
-* font - font name
-* foregroundColor
-* backgroundColor
-* imageFile - path to image to be set on the background
-* showScrollbar
-* fillTabbar - expand tabs' titles to fill whole tabbar
 * allowChangingTitle - auto change title (similar to xterm)
 * audibleBell - enables audible bell
+* backgroundColor - background color
+* backspaceBinding - reaction on backspace key (one of TermitEraseBinding)
+* colormap - array with 8 or 16 or 24 colors
+* deleteBinding - reaction on delete key (one of TermitEraseBinding)
+* encoding - default encoding
+* fillTabbar - expand tabs' titles to fill whole tabbar
+* font - font name
+* foregroundColor - foreground color
+* geometry - cols x rows to start with
+* getTabTitle - lua function to generate new tab title
+* getWindowTitle - lua function to generate new window title
+* hideMenubar - hide menubar
+* hideSingleTab - hide menubar when only 1 tab present
+* imageFile - path to image to be set on the background
+* matches - table with items of TermitMatch type
+* scrollbackLines - the length of scrollback buffer
+* setStatusbar - lua function to generate new statusbar message
+* showScrollbar - display scrollbar
+* tabName - default tab name
+* tabs - table with items of TermitTabInfo type
+* transparency - use transparency level [0,1]
 * visibleBell - enables visible bell
 * urgencyOnBell - set WM-hint 'urgent' on termit window when bell
-* getWindowTitle - lua function to generate new window title
-* getTabTitle - lua function to generate new tab title
-* transparentBackground - use transparency
-* transparentSaturation - level of saturation [0,1]
-* hideSingleTab
-* hideMenubar
-* scrollbackLines
-* geometry - cols x rows to start with
-* colormap - array with 8 or 16 or 24 colors. (If both colormap and backgroundColor/foregroundColor have been setup, termit will ignore backgroundColor/foregroundColor.)
-* matches - table with items of TermitMatch type
-* tabs - table with items of TermitTabInfo type
+* wordChars - word characters (double click selects word)
 
 
 *TermitTabInfo* - table with tab settings:
 
-* title
 * command
 * encoding
-* workingDir
-* pid - process id
 * font - font string
 * fontSize - font size
+* pid - process id
+* title
+* workingDir
 
 
 h4. Globals
@@ -198,4 +227,3 @@ h4. Bugs
 After start sometimes there is black screen. Resizing termit window helps.
 
 In options table 'tabs' field should be the last one. When loading all settings are applied in the same order as they are set in options table. So if you set tabs and only then colormap, these tabs would have default colormap.
-
