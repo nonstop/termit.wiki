@@ -103,6 +103,7 @@ pre. Example:
 *setColormap(_colormap_)* - Changes colormap for active tab.
 _colormap_ - array with 8 or 16 or 24 colors.
 
+If the default background or foreground are not set (or NULL), the background color is taken from _colormap_[0] and the foreground is taken from _colormap_[7]. If the colormap has 16 colors, the second set of colors are used for bold text. If the colormap has 24 colors, the third set is used for dim colors.
 
 *setEncoding(_encoding_)* - Changes encoding for active tab.
 _encoding_ - string with encoding name.
