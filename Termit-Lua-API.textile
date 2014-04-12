@@ -136,6 +136,10 @@ _font_ - string with new font.
 _color_ - string with new color.
 
 
+*setTabPos(_tabPos_)* - Changes position for active tab.
+_tabPos_ - number with new tab position.
+
+
 *setTabTitle(_tabTitle_)* - Changes title for active tab.
 _tabTitle_ - string with new tab title.
 
@@ -211,6 +215,7 @@ pre. Example: enable Gnome-like tab switching
 * matches - table with items of TermitMatch type
 * scrollbackLines - the length of scrollback buffer
 * setStatusbar - lua function to generate new statusbar message
+* showBorder - show notebook borders
 * showScrollbar - display scrollbar
 * tabName - default tab name
 * tabPos - tabbar position (Top, Bottom, Left, Right)
