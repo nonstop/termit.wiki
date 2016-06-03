@@ -11,7 +11,7 @@ h2. Features
 
 h2. Screenshots
 
-!http://github.com/nonstop/termit/blob/master/termit.png!
+!https://github.com/nonstop/termit/raw/master/termit.png!
 
 h2.  Downloads
 
