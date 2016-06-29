@@ -151,7 +151,7 @@ _tabTitle_ - string with new tab title.
 _title_ - string with new title.
 
 
-*spawn(_command_) - Spawns command (works via shell).
+*spawn(_command_)* - Spawns command (works via shell).
 _command_ - string with command and arguments.
 
 *toggleMenubar()* - Displays or hides menubar.
