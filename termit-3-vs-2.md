@@ -1,0 +1,1 @@
+The main difference is switch to Gtk+3 library and appropriate version of Vte library.
