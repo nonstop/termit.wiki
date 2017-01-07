@@ -5,11 +5,11 @@ It took me a while to settle on this profile which I think is closer to what has
 Features include:
 
 * **Ctrl-plus/minus/0** etc for dynamic font size adjustment
-* **Shift-insert** to insert PRIMARY selection (ie whatever you just selected with the mouse)
+* **Shift-insert** to insert PRIMARY selection (ie whatever you just selected with the mouse) Requires **xvkdb** or **xdotool**
 * **Ctrl-Shift-c/v** for copy/paste CLIPBOARD selection
 * Clicking on a URL just copies the URL to the CLIPBOARD
 * **Ctrl-f1** etc to select the nth tab
-* **Ctrl-tab** to select the next tab; CtrlShift-tab for the previous
+* **Ctrl-tab** to select the next tab; **CtrlShift-tab** for the previous
 * **Ctrl-g / f** to toggle on/off the tab bar and the menu bar
 
 From bob dot hepple at gmail dot com:
