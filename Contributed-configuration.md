@@ -45,7 +45,8 @@ Put this in `$HOME/.config/termit/rc.lua`:
         tab = tabs[currentTabIndex()]
         setTabFont(string.sub(tab.font, 1, string.find(tab.font, '[0-9.]+$') - 1)..(tab.fontSize + delta))
     end
-    
+
+    bindKey('Ctrl-t', nil) -- needed for bash
     bindKey('CtrlShift-Tab', prevTab)
     bindKey('Ctrl-Tab', nextTab)
     bindKey('CtrlShift-f', toggleMenubar)
