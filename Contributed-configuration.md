@@ -47,6 +47,7 @@ Put this in `$HOME/.config/termit/rc.lua`:
     end
 
     bindKey('Ctrl-t', nil) -- needed for bash
+    bindKey('CtrlShift-t', openTab)
     bindKey('CtrlShift-Tab', prevTab)
     bindKey('Ctrl-Tab', nextTab)
     bindKey('CtrlShift-f', toggleMenubar)
