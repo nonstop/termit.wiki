@@ -1,8 +1,8 @@
 Thanks to Evgeny for an excellent terminal!
 
-It took me a while to settle on this profile which I think is closer to what has become a 'standard' in the terminal world. Posting here in the hope that it is useful to others. 
+It took me a while to settle on this profile which I think is close to what has become a 'standard' (if there is such a thing) in the terminal world. Posting here in the hope that it is useful to others. 
 
-Features include:
+### Features include:
 
 * **Ctrl-plus/minus/0** etc for dynamic font size adjustment
 * **Shift-insert** to insert PRIMARY selection (ie whatever you just selected with the mouse) Requires **xvkdb** or **xdotool**
@@ -12,7 +12,7 @@ Features include:
 * **Ctrl-tab** to select the next tab; **CtrlShift-tab** for the previous
 * **Ctrl-g / f** to toggle on/off the tab bar and the menu bar
 
-From bob dot hepple at gmail dot com:
+### From bob dot hepple at gmail dot com:
 
 Put this in `$HOME/.config/termit/rc.lua`:
 
@@ -114,103 +114,103 @@ bindKey('Ctrl-0', function () setTabFont(defaults.font) end)
 setKbPolicy('keycode')
 ```
 
-Put this in `termit-zenity-dialog` on your $PATH
+Put this in `termit-zenity-dialog` on your $PATH and make it executable with `chmod +x termit-zenity-dialog`
 ```
-    #!/usr/bin/env lua
-    
-    function notify (url, msg)
-        os.execute("notify-send '"..url.."' "..msg)
-    end
-    
-    url = arg[1]
-    print ("handle_url_zenity("..url..")")
-    local handle = io.popen ('echo -e "copy url\nopen url" | zenity --list --title "URL" --text "URL: '..url..'" --column "Choice"')
-    local result = handle:read("*a")
-    handle:close()
-    print ("result = "..result)
-    if result == "copy url\n" then
-        os.execute ("echo -n '"..url.."' | xclip -i -selection clipboard")
-        notify (url, "copied")
-    elseif result == "open url\n" then
-        os.execute ("xdg-open '"..url.."'")
-        notify (url, "opened")
-    end
-````
+#!/usr/bin/env lua
 
-Put this in `termit-lgi-dialog`:
+function notify (url, msg)
+    os.execute("notify-send '"..url.."' "..msg)
+end
+
+url = arg[1]
+print ("handle_url_zenity("..url..")")
+local handle = io.popen ('echo -e "copy url\nopen url" | zenity --list --title "URL" --text "URL: '..url..'" --column "Choice"')
+local result = handle:read("*a")
+handle:close()
+print ("result = "..result)
+if result == "copy url\n" then
+    os.execute ("echo -n '"..url.."' | xclip -i -selection clipboard")
+    notify (url, "copied")
+elseif result == "open url\n" then
+    os.execute ("xdg-open '"..url.."'")
+    notify (url, "opened")
+end
+```
+
+Put this in `termit-lgi-dialog` on your $PATH and make it executable with `chmod +x termit-lgi-dialog`:
 
 ```
-    #!/usr/bin/env lua
-    
-    function notify (url, msg)
-        os.execute("notify-send '"..url.."' "..msg)
-    end
-    
-    function handle_url_lgi (url)
-        -- requires package lua-lgi and termit-3+ (for gtk-3)
-    
-        local lgi = require 'lgi'
-        local Gtk = lgi.require('Gtk', '3.0')
-    
-        local assert = lgi.assert
-    
-        local buffer
-    
-        function button_press(dialog, response)
-            print ("response = "..tostring(response))
-            url = buffer.get_text(buffer)
-            print ("url = "..url)
-            if response == 1.0 then
-                os.execute ("echo -n '"..url.."' | xclip -i -selection clipboard")
-                notify (url, "copied")
-            elseif result == 2.0 then
-                os.execute ("xdg-open '"..url.."'")
-                notify (url, "copied")
-            end
-            Gtk.Widget.destroy(dialog)
+#!/usr/bin/env lua
+
+function notify (url, msg)
+    os.execute("notify-send '"..url.."' "..msg)
+end
+
+function handle_url_lgi (url)
+    -- requires package lua-lgi and termit-3+ (for gtk-3)
+
+    local lgi = require 'lgi'
+    local Gtk = lgi.require('Gtk', '3.0')
+
+    local assert = lgi.assert
+
+    local buffer
+
+    function button_press(dialog, response)
+        print ("response = "..tostring(response))
+        url = buffer.get_text(buffer)
+        print ("url = "..url)
+        if response == 1.0 then
+            os.execute ("echo -n '"..url.."' | xclip -i -selection clipboard")
+            notify (url, "copied")
+        elseif result == 2.0 then
+            os.execute ("xdg-open '"..url.."'")
+            notify (url, "copied")
         end
-    
-        local window = Gtk.Dialog {
-           title = "URL",
-           resizable = false,
-           on_response = button_press,
-           buttons = {
-              { "Copy URL", 1 },
-              { "Open URL", 2 },
-              { "Cancel",   0 },
-           },
-        }
-    
-        buffer = Gtk.EntryBuffer()
-        local content = Gtk.Box {
-           orientation = 'VERTICAL',
-           spacing = 5,
-           border_width = 5,
-           Gtk.Label {
-              label = "URL",
-              use_markup = true,
-           },
-           Gtk.Entry {
-              buffer = buffer,
-              text = url,
-           },
-        }
-        window:get_content_area():add(content)
-    
-        window:show_all()
-    
-        local app = Gtk.Application { application_id = 'foobar.com' }
-    
-        function app:on_activate()
-    
-           -- Assign the window as the application one and display it.
-           window.application = self
-           window:show_all()
-        end
-    
-        -- Run it
-        app:run { arg[0] } -- ... doesn't work here
+        Gtk.Widget.destroy(dialog)
     end
-    
-    handle_url_lgi(arg[1])
+
+    local window = Gtk.Dialog {
+       title = "URL",
+       resizable = false,
+       on_response = button_press,
+       buttons = {
+          { "Copy URL", 1 },
+          { "Open URL", 2 },
+          { "Cancel",   0 },
+       },
+    }
+
+    buffer = Gtk.EntryBuffer()
+    local content = Gtk.Box {
+       orientation = 'VERTICAL',
+       spacing = 5,
+       border_width = 5,
+       Gtk.Label {
+          label = "URL",
+          use_markup = true,
+       },
+       Gtk.Entry {
+          buffer = buffer,
+          text = url,
+       },
+    }
+    window:get_content_area():add(content)
+
+    window:show_all()
+
+    local app = Gtk.Application { application_id = 'foobar.com' }
+
+    function app:on_activate()
+
+       -- Assign the window as the application one and display it.
+       window.application = self
+       window:show_all()
+    end
+
+    -- Run it
+    app:run { arg[0] } -- ... doesn't work here
+end
+
+handle_url_lgi(arg[1])
 ```
