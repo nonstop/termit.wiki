@@ -212,7 +212,7 @@ function handle_url_lgi (url)
     end
 
     -- Run it
-    app:run { arg[0] } -- ... doesn't work here
+    app:run { arg[0] }
 end
 
 handle_url_lgi(arg[1])
