@@ -142,12 +142,8 @@ Put this in `termit-lgi-dialog` on your $PATH and make it executable with `chmod
 ```
 #!/usr/bin/env lua
 
-function notify (url, msg)
-    os.execute("notify-send '"..url.."' "..msg)
-end
-
 function handle_url_lgi (url)
-    -- requires package lua-lgi and termit-3+ (for gtk-3)
+    -- requires package lua-lgi
 
     local lgi = require 'lgi'
     local Gtk = lgi.require('Gtk', '3.0')
@@ -159,13 +155,20 @@ function handle_url_lgi (url)
     function button_press(dialog, response)
         print ("response = "..tostring(response))
         url = buffer.get_text(buffer)
-        print ("url = "..url)
+        print ("url = '"..url.."'")
+        local s = ""
+        local msg = ""
         if response == 1.0 then
-            os.execute ("echo -n '"..url.."' | xclip -i -selection clipboard")
-            notify (url, "copied")
-        elseif result == 2.0 then
-            os.execute ("xdg-open '"..url.."'")
-            notify (url, "copied")
+            s = "echo -n '"..url.."' | xclip -i -selection clipboard"
+            msg = "copied"
+        elseif response == 2.0 then
+            s = "xdg-open '"..url.."'"
+            msg = "opened"
+        end
+        if s ~= "" then
+            print ("executing '"..s.."'")
+            os.execute (s)
+            os.execute("notify-send '"..url.."' "..msg)
         end
         Gtk.Widget.destroy(dialog)
     end
@@ -213,4 +216,5 @@ function handle_url_lgi (url)
 end
 
 handle_url_lgi(arg[1])
+
 ```
