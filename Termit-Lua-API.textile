@@ -214,6 +214,8 @@ pre. Example: enable Gnome-like tab switching
 * imageFile - path to image to be set on the background
 * matches - table with items of TermitMatch type
 * scrollbackLines - the length of scrollback buffer
+* scrollOnKeystroke - enables scroll to the bottom when the user presses a key
+* scrollOnOutput - enables scroll to the bottom when new data is received
 * setStatusbar - lua function to generate new statusbar message
 * showBorder - show notebook borders
 * showScrollbar - display scrollbar
