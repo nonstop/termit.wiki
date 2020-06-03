@@ -47,10 +47,10 @@ _luaFunction_ - callback function
 *findDlg()* - Opens find entry. (Enabled when build with vte version >= 0.26)
 
 
-*findNext()* - Searches the next string matching search regex. (Enabled when build with vte version >= 0.26)
+*findNext()* - Searches the next string matching search regex.
 
 
-*findPrev()* - Searches the previous string matching search regex. (Enabled when build with vte version >= 0.26)
+*findPrev()* - Searches the previous string matching search regex.
 
 
 *forEachRow(_func_)* - For each terminal row in entire scrollback buffer executes function passing row as argument.
@@ -136,10 +136,6 @@ _font_ - string with new font.
 _color_ - string with new color.
 
 
-*setTabPos(_tabPos_)* - Changes position for active tab.
-_tabPos_ - number with new tab position.
-
-
 *setTabTitle(_tabTitle_)* - Changes title for active tab.
 _tabTitle_ - string with new tab title.
 
@@ -151,7 +147,7 @@ _tabTitle_ - string with new tab title.
 _title_ - string with new title.
 
 
-*spawn(_command_)* - Spawns command (works via shell).
+*spawn(_command_) - Spawns command (works via shell).
 _command_ - string with command and arguments.
 
 *toggleMenubar()* - Displays or hides menubar.
@@ -159,6 +155,18 @@ _command_ - string with command and arguments.
 *toggleTabbar()* - Displays or hides tabbar.
 
 h4. Types
+
+*TermitCursorBlinkMode* - one of those string values:
+
+* System - Follow GTK+ settings for cursor blinking
+* BlinkOn - Cursor blinks
+* BlinkOff - Cursor does not blink
+
+*TermitCursorShape* - one of those string values:
+
+* Block - Draw a block cursor
+* Ibeam - Draw a vertical bar on the left side of character
+* Underline - Draw a horizontal bar below the character
 
 *TermitEraseBinding* - one of those string values:
 
@@ -200,6 +208,8 @@ pre. Example: enable Gnome-like tab switching
 * backgroundColor - background color
 * backspaceBinding - reaction on backspace key (one of TermitEraseBinding)
 * colormap - array with 8 or 16 or 24 colors
+* cursorBlinkMode - cursor blink mode (one of TermitCursorBlinkMode)
+* cursorShape - cursor shape (one of TermitCursorShape)
 * deleteBinding - reaction on delete key (one of TermitEraseBinding)
 * encoding - default encoding
 * fillTabbar - expand tabs' titles to fill whole tabbar
@@ -211,21 +221,20 @@ pre. Example: enable Gnome-like tab switching
 * hideMenubar - hide menubar
 * hideTabbar - hide tabbar
 * hideSingleTab - hide tabbar when only 1 tab present
-* imageFile - path to image to be set on the background
+* hideTitlebarWhenMaximized - hide window titlebar when mazimized
 * matches - table with items of TermitMatch type
 * scrollbackLines - the length of scrollback buffer
 * scrollOnKeystroke - enables scroll to the bottom when the user presses a key
 * scrollOnOutput - enables scroll to the bottom when new data is received
 * setStatusbar - lua function to generate new statusbar message
-* showBorder - show notebook borders
+* showBorder - show notebook border
 * showScrollbar - display scrollbar
+* startMaximized - maximize window on start
 * tabName - default tab name
 * tabPos - tabbar position (Top, Bottom, Left, Right)
 * tabs - table with items of TermitTabInfo type
-* transparency - use transparency level [0,1]
-* visibleBell - enables visible bell
 * urgencyOnBell - set WM-hint 'urgent' on termit window when bell
-* wordChars - word characters (double click selects word)
+* wordCharExceptions - additional word characters (double click selects word)
 
 
 *TermitTabInfo* - table with tab settings:
