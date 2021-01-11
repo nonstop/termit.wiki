@@ -16,7 +16,7 @@ It took me a while to settle on this profile which I think is close to what has 
 
 Put this in `$HOME/.config/termit/rc.lua`:
 
-```
+```lua
 function notify (url, msg)
     os.execute("notify-send '"..url.."' "..msg)
 end
@@ -115,7 +115,7 @@ setKbPolicy('keycode')
 ```
 
 Put this in `termit-zenity-dialog` on your $PATH and make it executable with `chmod +x termit-zenity-dialog`
-```
+```lua
 #!/usr/bin/env lua
 
 function notify (url, msg)
@@ -139,7 +139,7 @@ end
 
 Put this in `termit-lgi-dialog` on your $PATH and make it executable with `chmod +x termit-lgi-dialog`:
 
-```
+```lua
 #!/usr/bin/env lua
 
 function handle_url_lgi (url)
