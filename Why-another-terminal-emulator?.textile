@@ -5,7 +5,7 @@ At the beginning of the year 2007 I was in need of small terminal emulator with 
 Why embedding interpreter? As far as termit development and usage I lacked flexibility of ini-configuration files. Why Lua? I’ve tried Scheme (guile) and Lua both and embedding Lua was more simple for me to implement. Though I can’t say that there will be no TermIt 3 with embedded Scheme (or something better). 
 
 
-h2. Another terminal emulators
+h2. Feature comparison
 
 |_. terminal emulator|_. switch encodings|_. tabs|_. DE|
 |"xterm":http://invisible-island.net/xterm/ |-|-|-|
