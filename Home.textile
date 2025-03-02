@@ -15,7 +15,7 @@ h2. Screenshots
 
 h2.  Downloads
 
-    * "termit-3.1.0 source code (~136K)":https://github.com/nonstop/termit/archive/termit-3.1.tar.gz
+    * "termit-3.2.0 source code (~136K)":https://github.com/nonstop/termit/archive/refs/tags/termit-3.2.tar.gz
     * "termit-2.10.1 source code (~47K)":http://github.com/nonstop/termit/archive/termit-2.10.1.tar.gz
     * "termit-1.3.5 source code (~35K)":http://github.com/downloads/nonstop/termit/termit-1.3.5.tar.bz2
 
